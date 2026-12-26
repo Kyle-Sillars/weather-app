@@ -1,4 +1,4 @@
-"""Weather App - Stage 1: print the current weather for one city."""
+"""Weather App - Stage 2: print the current weather for a user-chosen city."""
 
 import os
 
@@ -24,7 +24,8 @@ def get_weather(city):
 
 
 def main():
-    data = get_weather("New York")  # Stage 2: let the user type the city
+    city = input("Enter a city: ")
+    data = get_weather(city)
 
     city_name = data["name"]
     temp = data["main"]["temp"]
