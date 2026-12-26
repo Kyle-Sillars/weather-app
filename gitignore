@@ -1,0 +1,8 @@
+# Secrets - never upload these
+.env
+
+# Python clutter
+__pycache__/
+*.pyc
+venv/
+.venv/
