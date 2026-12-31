@@ -24,13 +24,20 @@ def get_weather(city):
 
 
 def main():
-    try:
-        data = get_weather(input("Enter a city: ")) # Stage 2: let the user type the city
-    except requests.exceptions.HTTPError: 
-        print("Couldn't find weather for that city. Check the spelling and try again.")
-    except requests.exceptions.ConnectionError:
-        print("Couldn't connect — check your internet connection.")
-    else:
+    data = ""
+    while True:
+        city = input("Enter a city or type 'quit' to exit: ")
+        if city.lower() == "quit":
+            break
+        try:
+            data = get_weather(city) # Stage 2: let the user type the city
+        except requests.exceptions.HTTPError: 
+            print("Couldn't find weather for that city. Check the spelling and try again.")
+            continue
+        except requests.exceptions.ConnectionError:
+            print("Couldn't connect — check your internet connection.")
+            continue
+
         city_name = data["name"]
         temp = data["main"]["temp"]
         feels_like = data["main"]["feels_like"]
