@@ -1,4 +1,4 @@
-"""Weather App - Stage 2: print the current weather for a user-chosen city."""
+"""Weather App - Stage 1: print the current weather for one city."""
 
 import os
 
@@ -24,17 +24,21 @@ def get_weather(city):
 
 
 def main():
-    city = input("Enter a city: ")
-    data = get_weather(city)
+    try:
+        data = get_weather(input("Enter a city: ")) # Stage 2: let the user type the city
+    except requests.exceptions.HTTPError: 
+        print("Couldn't find weather for that city. Check the spelling and try again.")
+    except requests.exceptions.ConnectionError:
+        print("Couldn't connect — check your internet connection.")
+    else:
+        city_name = data["name"]
+        temp = data["main"]["temp"]
+        feels_like = data["main"]["feels_like"]
+        description = data["weather"][0]["description"]
 
-    city_name = data["name"]
-    temp = data["main"]["temp"]
-    feels_like = data["main"]["feels_like"]
-    description = data["weather"][0]["description"]
-
-    print(f"Weather in {city_name}:")
-    print(f"  {temp:.0f}°F (feels like {feels_like:.0f}°F)")
-    print(f"  {description.capitalize()}")
+        print(f"Weather in {city_name}:")
+        print(f"  {temp:.0f}°F (feels like {feels_like:.0f}°F)")
+        print(f"  {description.capitalize()}")
 
 
 if __name__ == "__main__":
