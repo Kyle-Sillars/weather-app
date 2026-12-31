@@ -9,6 +9,8 @@ _(Add a screenshot or GIF here once it works.)_
 ## Features
 
 - Current temperature, "feels like" temperature and conditions
+- User is able to input their own city
+- Error message comes up if invalid city is input or connection is unstable
 - _(Add features here as you build them: user input, error handling, forecast...)_
 
 ## How to run it
